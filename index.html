@@ -1,432 +1,711 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
- 
-<title>Para Mario ❤️</title>
- 
-<style>
- 
-*{
-margin:0;
-padding:0;
-box-sizing:border-box;
-font-family:'Segoe UI',sans-serif;
-}
- 
-body{
-background:#0f172a;
-overflow:hidden;
-color:white;
-}
- 
-.slide{
-position:absolute;
-inset:0;
-display:flex;
-justify-content:center;
-align-items:center;
-text-align:center;
-padding:30px;
-opacity:0;
-pointer-events:none;
-transition:1s;
-background-size:cover;
-background-position:center;
-}
- 
-.slide.active{
-opacity:1;
-pointer-events:auto;
-}
- 
-.overlay{
-position:absolute;
-inset:0;
-background:rgba(0,0,0,.55);
-}
- 
-.content{
-position:relative;
-z-index:2;
-max-width:850px;
-}
- 
-h1{
-font-size:clamp(2rem,5vw,4rem);
-margin-bottom:20px;
-}
- 
-h2{
-font-size:clamp(1.8rem,4vw,3rem);
-margin-bottom:20px;
-}
- 
-p{
-font-size:clamp(1rem,2vw,1.4rem);
-line-height:1.8;
-margin-bottom:10px;
-}
- 
-button{
-margin-top:25px;
-padding:14px 28px;
-border:none;
-border-radius:50px;
-background:#ff4f8b;
-color:white;
-font-size:1rem;
-cursor:pointer;
-font-weight:bold;
-}
- 
-button:hover{
-transform:scale(1.05);
-}
- 
-.envelope{
-font-size:110px;
-cursor:pointer;
-animation:pulse 1.8s infinite;
-}
- 
-@keyframes pulse{
-50%{
-transform:scale(1.15);
-}
-}
- 
-.counter{
-font-size:4rem;
-font-weight:bold;
-color:#ffd6e5;
-margin-bottom:20px;
-}
- 
-.final{
-background:linear-gradient(135deg,#1e1b4b,#4c1d95,#be185d);
-}
- 
-.hearts{
-position:absolute;
-inset:0;
-overflow:hidden;
-}
- 
-.heart{
-position:absolute;
-bottom:-100px;
-animation:float linear infinite;
-opacity:.8;
-}
- 
-@keyframes float{
-from{
-transform:translateY(0);
-}
-to{
-transform:translateY(-120vh);
-}
-}
- 
-.signature{
-margin-top:30px;
-font-size:2rem;
-color:#ffd6e5;
-}
- 
-.typewriter{
-border-right:2px solid white;
-display:inline-block;
-white-space:nowrap;
-overflow:hidden;
-}
- 
-</style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Felices 42, Mario ✨</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400;1,600&family=Great+Vibes&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-gradient: radial-gradient(circle at top, #fdf8f3 0%, #f3e6d8 55%, #e6d2be 100%);
+      --paper: #fffdf9;
+      --paper-lines: #f3ece2;
+      --gold: #c59b5f;
+      --gold-dark: #9e763c;
+      --wine: #7a2e3b;
+      --ink: #3b302a;
+      --ink-soft: #6a5a50;
+      --envelope-front: #e8d5c0;
+      --envelope-back: #d6be9f;
+      --envelope-flap: #dfc9af;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100vh;
+      background: var(--bg-gradient);
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      color: var(--ink);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    /* Partículas flotantes de fondo */
+    .floating-hearts {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+
+    .sparkle {
+      position: absolute;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: rgba(197, 155, 95, 0.35);
+      animation: floatUp linear infinite;
+    }
+
+    @keyframes floatUp {
+      0% { transform: translateY(105vh) scale(0.6); opacity: 0; }
+      20% { opacity: 0.8; }
+      80% { opacity: 0.6; }
+      100% { transform: translateY(-10vh) scale(1.2); opacity: 0; }
+    }
+
+    /* Contenedor inicial: EL SOBRE */
+    .envelope-stage {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      transition: opacity 0.8s ease, transform 0.8s ease;
+    }
+
+    .envelope-stage.hidden {
+      opacity: 0;
+      transform: scale(0.9) translateY(-30px);
+      pointer-events: none;
+      position: absolute;
+    }
+
+    .envelope-hint {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.78rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--ink-soft);
+      margin-bottom: 22px;
+      animation: pulseHint 2.2s infinite ease-in-out;
+      text-align: center;
+    }
+
+    @keyframes pulseHint {
+      0%, 100% { opacity: 0.55; transform: translateY(0); }
+      50% { opacity: 1; transform: translateY(-3px); }
+    }
+
+    .envelope-wrapper {
+      width: 340px;
+      height: 230px;
+      position: relative;
+      cursor: pointer;
+      perspective: 1000px;
+      filter: drop-shadow(0 20px 35px rgba(59, 48, 42, 0.18));
+      transition: transform 0.4s ease;
+    }
+
+    .envelope-wrapper:hover {
+      transform: translateY(-6px);
+    }
+
+    .envelope-back {
+      position: absolute;
+      inset: 0;
+      background: var(--envelope-back);
+      border-radius: 10px;
+    }
+
+    /* Carta asomando dentro del sobre */
+    .letter-peek {
+      position: absolute;
+      left: 14px;
+      right: 14px;
+      bottom: 10px;
+      height: 195px;
+      background: var(--paper);
+      border-radius: 6px;
+      padding: 22px 18px;
+      text-align: center;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+      transition: transform 0.8s cubic-bezier(0.34, 1.56, 0.64, 1);
+      z-index: 2;
+    }
+
+    .letter-peek h2 {
+      font-family: 'Great Vibes', cursive;
+      font-size: 2.1rem;
+      color: var(--wine);
+      font-weight: 400;
+      margin-top: 8px;
+    }
+
+    .letter-peek p {
+      font-size: 0.95rem;
+      font-style: italic;
+      color: var(--ink-soft);
+      margin-top: 4px;
+    }
+
+    /* Bolsillo frontal del sobre */
+    .envelope-front {
+      position: absolute;
+      inset: 0;
+      z-index: 3;
+      pointer-events: none;
+    }
+
+    .envelope-front::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, #ebd9c5 0%, #dfc7ad 100%);
+      clip-path: polygon(0 0, 50% 54%, 100% 0, 100% 100%, 0 100%);
+      border-radius: 10px;
+    }
+
+    .envelope-front::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(158, 118, 60, 0.14), transparent 60%);
+      clip-path: polygon(0 100%, 50% 48%, 100% 100%);
+      border-radius: 0 0 10px 10px;
+    }
+
+    /* Solapa superior */
+    .envelope-flap {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 130px;
+      background: var(--envelope-flap);
+      clip-path: polygon(0 0, 100% 0, 50% 100%);
+      transform-origin: top center;
+      transition: transform 0.7s ease;
+      z-index: 4;
+      border-radius: 10px 10px 0 0;
+    }
+
+    /* Sello de lacre */
+    .wax-seal {
+      position: absolute;
+      top: 96px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 62px;
+      height: 62px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 30% 30%, #9b3b4b, #681f2b);
+      box-shadow: 0 6px 14px rgba(104, 31, 43, 0.45), inset 0 0 0 3px rgba(255, 225, 200, 0.25);
+      z-index: 5;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #f8e5c8;
+      font-family: 'Great Vibes', cursive;
+      font-size: 1.7rem;
+      transition: transform 0.4s ease, opacity 0.4s ease;
+    }
+
+    .envelope-wrapper.open .envelope-flap {
+      transform: rotateX(180deg);
+      z-index: 1;
+    }
+
+    .envelope-wrapper.open .wax-seal {
+      opacity: 0;
+      transform: translateX(-50%) scale(0.6);
+    }
+
+    .envelope-wrapper.open .letter-peek {
+      transform: translateY(-95px);
+    }
+
+    /* TARJETA DESPLEGADA */
+    .card-container {
+      display: none;
+      max-width: 780px;
+      width: 100%;
+      background: var(--paper);
+      border-radius: 14px;
+      box-shadow: 0 25px 60px rgba(59, 48, 42, 0.16), 0 0 0 1px rgba(197, 155, 95, 0.35);
+      padding: 44px 48px;
+      position: relative;
+      z-index: 3;
+      animation: cardReveal 1s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+      background-image: linear-gradient(to bottom, transparent 31px, rgba(197, 155, 95, 0.08) 32px);
+      background-size: 100% 32px;
+    }
+
+    .card-container.visible {
+      display: block;
+    }
+
+    @keyframes cardReveal {
+      0% { opacity: 0; transform: translateY(35px) scale(0.96); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    /* Marco dorado interior */
+    .card-container::before {
+      content: '';
+      position: absolute;
+      inset: 14px;
+      border: 1px solid rgba(197, 155, 95, 0.45);
+      border-radius: 8px;
+      pointer-events: none;
+    }
+
+    .card-header {
+      text-align: center;
+      margin-bottom: 28px;
+      position: relative;
+    }
+
+    .badge-42 {
+      display: inline-block;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.72rem;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--gold-dark);
+      border-bottom: 1px solid rgba(197, 155, 95, 0.5);
+      padding-bottom: 6px;
+      margin-bottom: 12px;
+    }
+
+    .card-title {
+      font-family: 'Great Vibes', cursive;
+      font-size: clamp(2.8rem, 6vw, 4.1rem);
+      color: var(--wine);
+      font-weight: 400;
+      line-height: 1.15;
+    }
+
+    .card-subtitle {
+      font-size: 1.15rem;
+      font-style: italic;
+      color: var(--ink-soft);
+      margin-top: 6px;
+    }
+
+    /* Bloques de texto + recuerdos integrados en la tarjeta */
+    .story-section {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+      margin: 28px 0;
+    }
+
+    .story-section.reverse {
+      flex-direction: row-reverse;
+    }
+
+    .story-text {
+      flex: 1.35;
+      font-size: 1.24rem;
+      line-height: 1.72;
+      color: var(--ink);
+    }
+
+    .story-text p + p {
+      margin-top: 14px;
+    }
+
+    .highlight {
+      color: var(--wine);
+      font-weight: 600;
+    }
+
+    .polaroid {
+      flex: 0.85;
+      background: #ffffff;
+      padding: 10px 10px 26px 10px;
+      border-radius: 4px;
+      box-shadow: 0 10px 24px rgba(59, 48, 42, 0.14);
+      border: 1px solid rgba(197, 155, 95, 0.22);
+      transform: rotate(-2.5deg);
+      transition: transform 0.4s ease, box-shadow 0.4s ease;
+      cursor: pointer;
+      max-width: 240px;
+    }
+
+    .story-section.reverse .polaroid {
+      transform: rotate(2.5deg);
+    }
+
+    .polaroid:hover {
+      transform: rotate(0deg) scale(1.04);
+      box-shadow: 0 14px 30px rgba(59, 48, 42, 0.22);
+    }
+
+    .polaroid img {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      object-fit: cover;
+      border-radius: 2px;
+      display: block;
+    }
+
+    .polaroid span {
+      display: block;
+      text-align: center;
+      font-family: 'Great Vibes', cursive;
+      font-size: 1.3rem;
+      color: var(--ink-soft);
+      margin-top: 8px;
+    }
+
+    /* Tira doble final integrada */
+    .dual-memories {
+      display: flex;
+      justify-content: center;
+      gap: 24px;
+      margin: 30px 0 24px;
+      flex-wrap: wrap;
+    }
+
+    .dual-memories .polaroid {
+      max-width: 230px;
+      flex: 1 1 200px;
+    }
+
+    .dual-memories .polaroid:first-child {
+      transform: rotate(-2deg);
+    }
+
+    .dual-memories .polaroid:last-child {
+      transform: rotate(2.2deg);
+    }
+
+    .dual-memories .polaroid:hover {
+      transform: rotate(0deg) scale(1.04);
+    }
+
+    /* Caja interactiva de ánimo / deseo */
+    .wish-box {
+      margin: 30px 0 22px;
+      padding: 24px 26px;
+      background: linear-gradient(135deg, rgba(253, 246, 238, 0.95), rgba(246, 233, 217, 0.85));
+      border-left: 3px solid var(--gold);
+      border-radius: 0 10px 10px 0;
+      text-align: center;
+    }
+
+    .wish-box p {
+      font-size: 1.25rem;
+      font-style: italic;
+      line-height: 1.65;
+      color: var(--ink);
+    }
+
+    .interactive-btn {
+      margin-top: 18px;
+      background: linear-gradient(135deg, var(--wine), #963b4a);
+      color: #fffaf3;
+      border: none;
+      padding: 12px 26px;
+      border-radius: 30px;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.8rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      cursor: pointer;
+      box-shadow: 0 8px 20px rgba(122, 46, 59, 0.28);
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .interactive-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 24px rgba(122, 46, 59, 0.36);
+    }
+
+    .secret-toast {
+      margin-top: 16px;
+      font-size: 1.22rem;
+      color: var(--wine);
+      font-weight: 600;
+      min-height: 28px;
+      opacity: 0;
+      transform: translateY(6px);
+      transition: opacity 0.5s ease, transform 0.5s ease;
+    }
+
+    .secret-toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Firma final */
+    .card-footer {
+      text-align: center;
+      margin-top: 28px;
+      padding-top: 20px;
+      border-top: 1px solid rgba(197, 155, 95, 0.35);
+    }
+
+    .love-declaration {
+      font-family: 'Great Vibes', cursive;
+      font-size: 2.7rem;
+      color: var(--wine);
+      margin-bottom: 4px;
+    }
+
+    .signature {
+      font-size: 1.15rem;
+      font-style: italic;
+      color: var(--ink-soft);
+    }
+
+    /* Canvas de confeti */
+    #confetti-canvas {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 99;
+    }
+
+    /* Lightbox sencillo por si pulsa una foto para verla grande */
+    .lightbox {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(34, 26, 22, 0.85);
+      z-index: 100;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      cursor: zoom-out;
+    }
+
+    .lightbox.active {
+      display: flex;
+    }
+
+    .lightbox img {
+      max-width: 92%;
+      max-height: 86vh;
+      border-radius: 8px;
+      border: 6px solid #fffdf9;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+    }
+
+    @media (max-width: 680px) {
+      .card-container {
+        padding: 32px 22px;
+      }
+      .story-section,
+      .story-section.reverse {
+        flex-direction: column;
+        gap: 18px;
+      }
+      .polaroid {
+        max-width: 260px;
+        width: 100%;
+      }
+    }
+  </style>
 </head>
- 
 <body>
- 
-<!-- SOBRE -->
- 
-<section class="slide active">
- 
-<div class="content">
- 
-<div class="envelope" onclick="nextSlide()">
-💌
-</div>
- 
-<h1>Para Mario ❤️</h1>
- 
-<p>42 años</p>
- 
-<p style="margin-top:20px">
-Pulsa el sobre para abrir tu regalo.
-</p>
- 
-</div>
- 
-</section>
- 
-<!-- FOTO CASTILLO -->
- 
-<section class="slide" style="background-image:url('CASTILLO.jpeg');">
- 
-<div class="overlay"></div>
- 
-<div class="content">
- 
-<h1>Feliz cumpleaños, amor ❤️</h1>
- 
-<p>
-No sé si estás leyendo esto antes o después de tu presentación.
-</p>
- 
-<p>
-Pero quiero que hoy, aunque solo sea durante unos minutos,
-te olvides de todo lo demás.
-</p>
- 
-<button onclick="nextSlide()">
-Continuar
-</button>
- 
-</div>
- 
-</section>
- 
-<!-- BRINDIS -->
- 
-<section class="slide" style="background-image:url('BRINDIS COPA VINO.jpeg');">
- 
-<div class="overlay"></div>
- 
-<div class="content">
- 
-<div class="counter">10</div>
- 
-<h2>Años juntos ❤️</h2>
- 
-<p>Diez años de recuerdos.</p>
-<p>Diez años de conversaciones.</p>
-<p>Diez años de risas.</p>
-<p>Diez años aprendiendo el uno del otro.</p>
- 
-<button onclick="nextSlide()">
-Seguir
-</button>
- 
-</div>
- 
-</section>
- 
-<!-- JARDIN -->
- 
-<section class="slide" style="background-image:url('CENA JARDIN.jpeg');">
- 
-<div class="overlay"></div>
- 
-<div class="content">
- 
-<h2>✨ Lo que quizá no ves</h2>
- 
-<p>Has conseguido una plaza fija.</p>
- 
-<p>Has trabajado muchísimo para llegar hasta aquí.</p>
- 
-<p>Sigues adelante incluso cuando el camino pesa más de la cuenta.</p>
- 
-<p>Y quiero que hoy recuerdes algo:</p>
- 
-<h2>Estoy orgullosa de ti.</h2>
- 
-<button onclick="nextSlide()">
-Hay algo más
-</button>
- 
-</div>
- 
-</section>
- 
-<!-- MANOS -->
- 
-<section class="slide" style="background-image:url('MANOS.jpeg');">
- 
-<div class="overlay"></div>
- 
-<div class="content">
- 
-<h1>❤️ Gracias ❤️</h1>
- 
-<p>
-Gracias por seguir eligiéndonos.
-</p>
- 
-<p>
-Este año fue difícil para nosotros.
-</p>
- 
-<p>
-Hubo momentos dolorosos.
-</p>
- 
-<p>
-Y sé que te hice sufrir.
-</p>
- 
-<p>
-No puedo cambiar el pasado.
-</p>
- 
-<p>
-Pero sí puedo elegir cada día quererte mejor que el anterior.
-</p>
- 
-<p>
-Y hoy quiero darte las gracias por seguir aquí.
-</p>
- 
-<button onclick="nextSlide()">
-Mi deseo para ti
-</button>
- 
-</div>
- 
-</section>
- 
-<!-- FINAL -->
- 
-<section class="slide final">
- 
-<div class="hearts" id="hearts"></div>
- 
-<div class="content">
- 
-<h1>❤️ Mi deseo para tus 42 años ❤️</h1>
- 
-<p>
-No es que trabajes más.
-</p>
- 
-<p>
-No es que consigas más cosas.
-</p>
- 
-<p>
-No es que tengas que demostrar nada.
-</p>
- 
-<br>
- 
-<p>
-Mi deseo es que desaparezca ese nudo en el pecho.
-</p>
- 
-<p>
-Que vuelvas a sentir ilusión.
-</p>
- 
-<p>
-Que encuentres tranquilidad.
-</p>
- 
-<p>
-Que encuentres un trabajo que te haga feliz.
-</p>
- 
-<p>
-Que sonrías más.
-</p>
- 
-<br>
- 
-<p>
-Porque si alguien merece ser feliz,
-eres tú.
-</p>
- 
-<br>
- 
-<h2>❤️ TE QUIERO ❤️</h2>
- 
-<p>
-Te quiero en los días buenos.
-</p>
- 
-<p>
-Te quiero en los difíciles.
-</p>
- 
-<p>
-Te quiero por quien eres.
-</p>
- 
-<p>
-Y mi mayor deseo es poder darte cada día...
-</p>
- 
-<h1 style="color:#ffd6e5">
-AMOR DEL BUENO
-</h1>
- 
-<p>
-y construir contigo ese futuro que un día soñamos.
-</p>
- 
-<div class="signature">
-❤️ Gema ❤️
-</div>
- 
-</div>
- 
-</section>
- 
-<script>
- 
-let current=0;
-const slides=document.querySelectorAll('.slide');
- 
-function nextSlide(){
- 
-slides[current].classList.remove('active');
- 
-current++;
- 
-if(current<slides.length){
-slides[current].classList.add('active');
-}
- 
-}
- 
-const hearts=document.getElementById("hearts");
- 
-if(hearts){
- 
-for(let i=0;i<40;i++){
- 
-let h=document.createElement("div");
- 
-h.className="heart";
- 
-h.innerHTML="💖";
- 
-h.style.left=Math.random()*100+"%";
- 
-h.style.fontSize=(15+Math.random()*30)+"px";
- 
-h.style.animationDuration=(6+Math.random()*10)+"s";
- 
-hearts.appendChild(h);
- 
-}
- 
-}
- 
-</script>
- 
+
+  <div class="floating-hearts" id="sparkles"></div>
+  <canvas id="confetti-canvas"></canvas>
+
+  <!-- FASE 1: SOBRE CERRADO -->
+  <div class="envelope-stage" id="envelopeStage">
+    <p class="envelope-hint">Para Mario, en su 42 cumpleaños — Toca el sello para abrir</p>
+    <div class="envelope-wrapper" id="envelope" onclick="openEnvelope()">
+      <div class="envelope-back"></div>
+      <div class="letter-peek">
+        <h2>Feliz Cumpleaños, Mario</h2>
+        <p>Un pequeño respiro para ti hoy...</p>
+      </div>
+      <div class="envelope-front"></div>
+      <div class="envelope-flap"></div>
+      <div class="wax-seal">M</div>
+    </div>
+  </div>
+
+  <!-- FASE 2: TARJETA ABIERTA -->
+  <main class="card-container" id="cardContainer">
+    <header class="card-header">
+      <div class="badge-42">10 años juntos · 42 primaveras</div>
+      <h1 class="card-title">Felices 42 años, mi vida</h1>
+      <p class="card-subtitle">Hoy el mundo celebra que existes, y yo celebro tenerte cerca</p>
+    </header>
+
+    <!-- Bloque 1 + Foto 1 -->
+    <section class="story-section">
+      <div class="story-text">
+        <p>
+          Sé que estos últimos meses han sido difíciles, y sé cuánto ha pesado el nudo en el pecho. No quiero mirar hacia atrás con excusas, sino mirarte a los ojos hoy para recordarte el hombre extraordinario que eres: valiente, trabajador, noble y capaz de lograr todo lo que te propones —como esa <span class="highlight">plaza fija en Badajoz</span> que te ganaste a pulso.
+        </p>
+        <p>
+          Aunque ahora el día a día en el trabajo te agobie un poco y no sientas que sea tu sitio definitivo, esto es solo un paso más. Mereces ser <span class="highlight">profundamente feliz</span>, el que más.
+        </p>
+      </div>
+      <figure class="polaroid" onclick="openLightbox('MANOS.jpg')">
+        <img src="MANOS.jpg" alt="Nuestras manos unidas">
+        <span>Siempre de tu mano</span>
+      </figure>
+    </section>
+
+    <!-- Bloque 2 + Foto 2 -->
+    <section class="story-section reverse">
+      <div class="story-text">
+        <p>
+          Hoy tienes por delante esa presentación en el pueblo a la que tantas horas, cabeza y esfuerzo le has dedicado. Si lees esto antes de entrar, respira hondo: <span class="highlight">vas a hacerlo increíble</span>. Y si lo lees después, suelta los hombros y siéntete orgulloso de ti, porque yo ya lo estoy.
+        </p>
+        <p>
+          Llevamos diez años caminando, y mi mayor deseo en tus 42 es demostrarte cada día, sin prisa y con hechos, lo que es el <span class="highlight">amor del bueno</span>: ese que cuida, que repara, que da paz y que vuelve a construir el futuro que un día soñamos.
+        </p>
+      </div>
+      <figure class="polaroid" onclick="openLightbox('CENA JARDIN.jpg')">
+        <img src="CENA JARDIN.jpg" alt="Tu sonrisa">
+        <span>Esa sonrisa tuya</span>
+      </figure>
+    </section>
+
+    <!-- Fotos 3 y 4 integradas en la tarjeta -->
+    <div class="dual-memories">
+      <figure class="polaroid" onclick="openLightbox('BRINDIS COPA VINO.jpeg')">
+        <img src="BRINDIS COPA VINO.jpeg" alt="Brindis por ti">
+        <span>Por todo lo bueno que viene</span>
+      </figure>
+      <figure class="polaroid" onclick="openLightbox('CASTILLO.jpeg')">
+        <img src="CASTILLO.jpeg" alt="Noche juntos">
+        <span>Por nuestros sueños juntos</span>
+      </figure>
+    </div>
+
+    <!-- Interacción emotiva -->
+    <section class="wish-box">
+      <p>
+        «Que este nuevo año de vida te devuelva la calma, te regale motivos para sonreír cada mañana y te recuerde que nunca caminas solo.»
+      </p>
+      <button class="interactive-btn" onclick="revealToast()">Pulsa aquí para tu brindis de cumpleaños ✨</button>
+      <div class="secret-toast" id="secretToast"></div>
+    </section>
+
+    <!-- Cierre -->
+    <footer class="card-footer">
+      <div class="love-declaration">Te quiero muchísimo, Mario</div>
+      <p class="signature">Hoy, mañana y en cada paso que demos juntos. Feliz cumpleaños.</p>
+    </footer>
+  </main>
+
+  <!-- Visor ampliado al hacer clic en cualquier foto -->
+  <div class="lightbox" id="lightbox" onclick="closeLightbox()">
+    <img id="lightboxImg" src="" alt="Recuerdo ampliado">
+  </div>
+
+  <script>
+    // Crear destellos flotantes suaves
+    const sparklesContainer = document.getElementById('sparkles');
+    for (let i = 0; i < 24; i++) {
+      const s = document.createElement('div');
+      s.className = 'sparkle';
+      s.style.left = Math.random() * 100 + 'vw';
+      s.style.animationDuration = (8 + Math.random() * 10) + 's';
+      s.style.animationDelay = (Math.random() * 8) + 's';
+      sparklesContainer.appendChild(s);
+    }
+
+    // Abrir el sobre y mostrar la tarjeta
+    let opened = false;
+    function openEnvelope() {
+      if (opened) return;
+      opened = true;
+      const env = document.getElementById('envelope');
+      const stage = document.getElementById('envelopeStage');
+      const card = document.getElementById('cardContainer');
+
+      env.classList.add('open');
+      launchConfetti();
+
+      setTimeout(() => {
+        stage.classList.add('hidden');
+        card.classList.add('visible');
+      }, 950);
+    }
+
+    // Mensajes interactivos al pulsar el botón de brindis
+    const messages = [
+      "🥂 ¡Por tus 42 años, por tu plaza en Badajoz y porque hoy te salga una presentación de 10!",
+      "💛 Ojalá hoy se te deshaga ese nudo en el pecho y sientas cuánto te admiro y te quiero.",
+      "✨ Gracias por darme la oportunidad de volver a quererte bonito. ¡Feliz cumpleaños, mi amor!"
+    ];
+    let msgIndex = 0;
+
+    function revealToast() {
+      const toast = document.getElementById('secretToast');
+      toast.classList.remove('show');
+      setTimeout(() => {
+        toast.textContent = messages[msgIndex];
+        toast.classList.add('show');
+        msgIndex = (msgIndex + 1) % messages.length;
+        launchConfetti();
+      }, 150);
+    }
+
+    // Ampliar foto al tocarla
+    function openLightbox(src) {
+      document.getElementById('lightboxImg').src = src;
+      document.getElementById('lightbox').classList.add('active');
+    }
+
+    function closeLightbox() {
+      document.getElementById('lightbox').classList.remove('active');
+    }
+
+    // Confeti dorado y burdeos elegante
+    function launchConfetti() {
+      const canvas = document.getElementById('confetti-canvas');
+      const ctx = canvas.getContext('2d');
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+
+      const colors = ['#c59b5f', '#7a2e3b', '#e8c382', '#d97b84', '#fff3dc'];
+      const pieces = Array.from({ length: 85 }, () => ({
+        x: canvas.width / 2 + (Math.random() - 0.5) * 160,
+        y: canvas.height / 2,
+        vx: (Math.random() - 0.5) * 12,
+        vy: -Math.random() * 11 - 3,
+        size: Math.random() * 7 + 4,
+        color: colors[Math.floor(Math.random() * colors.length)],
+        rotation: Math.random() * 360,
+        vRot: (Math.random() - 0.5) * 10
+      }));
+
+      let frame = 0;
+      function animate() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        pieces.forEach(p => {
+          p.x += p.vx;
+          p.y += p.vy;
+          p.vy += 0.28;
+          p.rotation += p.vRot;
+
+          ctx.save();
+          ctx.translate(p.x, p.y);
+          ctx.rotate((p.rotation * Math.PI) / 180);
+          ctx.fillStyle = p.color;
+          ctx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size * 0.6);
+          ctx.restore();
+        });
+        frame++;
+        if (frame < 110) requestAnimationFrame(animate);
+        else ctx.clearRect(0, 0, canvas.width, canvas.height);
+      }
+      animate();
+    }
+  </script>
 </body>
 </html>
- 
-Después de pe
