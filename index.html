@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+ 
+<title>Para Mario ❤️</title>
+ 
+<style>
+ 
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Segoe UI',sans-serif;
+}
+ 
+body{
+background:#0f172a;
+overflow:hidden;
+color:white;
+}
+ 
+.slide{
+position:absolute;
+inset:0;
+display:flex;
+justify-content:center;
+align-items:center;
+text-align:center;
+padding:30px;
+opacity:0;
+pointer-events:none;
+transition:1s;
+background-size:cover;
+background-position:center;
+}
+ 
+.slide.active{
+opacity:1;
+pointer-events:auto;
+}
+ 
+.overlay{
+position:absolute;
+inset:0;
+background:rgba(0,0,0,.55);
+}
+ 
+.content{
+position:relative;
+z-index:2;
+max-width:850px;
+}
+ 
+h1{
+font-size:clamp(2rem,5vw,4rem);
+margin-bottom:20px;
+}
+ 
+h2{
+font-size:clamp(1.8rem,4vw,3rem);
+margin-bottom:20px;
+}
+ 
+p{
+font-size:clamp(1rem,2vw,1.4rem);
+line-height:1.8;
+margin-bottom:10px;
+}
+ 
+button{
+margin-top:25px;
+padding:14px 28px;
+border:none;
+border-radius:50px;
+background:#ff4f8b;
+color:white;
+font-size:1rem;
+cursor:pointer;
+font-weight:bold;
+}
+ 
+button:hover{
+transform:scale(1.05);
+}
+ 
+.envelope{
+font-size:110px;
+cursor:pointer;
+animation:pulse 1.8s infinite;
+}
+ 
+@keyframes pulse{
+50%{
+transform:scale(1.15);
+}
+}
+ 
+.counter{
+font-size:4rem;
+font-weight:bold;
+color:#ffd6e5;
+margin-bottom:20px;
+}
+ 
+.final{
+background:linear-gradient(135deg,#1e1b4b,#4c1d95,#be185d);
+}
+ 
+.hearts{
+position:absolute;
+inset:0;
+overflow:hidden;
+}
+ 
+.heart{
+position:absolute;
+bottom:-100px;
+animation:float linear infinite;
+opacity:.8;
+}
+ 
+@keyframes float{
+from{
+transform:translateY(0);
+}
+to{
+transform:translateY(-120vh);
+}
+}
+ 
+.signature{
+margin-top:30px;
+font-size:2rem;
+color:#ffd6e5;
+}
+ 
+.typewriter{
+border-right:2px solid white;
+display:inline-block;
+white-space:nowrap;
+overflow:hidden;
+}
+ 
+</style>
+</head>
+ 
+<body>
+ 
+<!-- SOBRE -->
+ 
+<section class="slide active">
+ 
+<div class="content">
+ 
+<div class="envelope" onclick="nextSlide()">
+💌
+</div>
+ 
+<h1>Para Mario ❤️</h1>
+ 
+<p>42 años</p>
+ 
+<p style="margin-top:20px">
+Pulsa el sobre para abrir tu regalo.
+</p>
+ 
+</div>
+ 
+</section>
+ 
+<!-- FOTO CASTILLO -->
+ 
+<section class="slide" style="background-image:url('CASTILLO.jpeg');">
+ 
+<div class="overlay"></div>
+ 
+<div class="content">
+ 
+<h1>Feliz cumpleaños, amor ❤️</h1>
+ 
+<p>
+No sé si estás leyendo esto antes o después de tu presentación.
+</p>
+ 
+<p>
+Pero quiero que hoy, aunque solo sea durante unos minutos,
+te olvides de todo lo demás.
+</p>
+ 
+<button onclick="nextSlide()">
+Continuar
+</button>
+ 
+</div>
+ 
+</section>
+ 
+<!-- BRINDIS -->
+ 
+<section class="slide" style="background-image:url('BRINDIS COPA VINO.jpeg');">
+ 
+<div class="overlay"></div>
+ 
+<div class="content">
+ 
+<div class="counter">10</div>
+ 
+<h2>Años juntos ❤️</h2>
+ 
+<p>Diez años de recuerdos.</p>
+<p>Diez años de conversaciones.</p>
+<p>Diez años de risas.</p>
+<p>Diez años aprendiendo el uno del otro.</p>
+ 
+<button onclick="nextSlide()">
+Seguir
+</button>
+ 
+</div>
+ 
+</section>
+ 
+<!-- JARDIN -->
+ 
+<section class="slide" style="background-image:url('CENA JARDIN.jpeg');">
+ 
+<div class="overlay"></div>
+ 
+<div class="content">
+ 
+<h2>✨ Lo que quizá no ves</h2>
+ 
+<p>Has conseguido una plaza fija.</p>
+ 
+<p>Has trabajado muchísimo para llegar hasta aquí.</p>
+ 
+<p>Sigues adelante incluso cuando el camino pesa más de la cuenta.</p>
+ 
+<p>Y quiero que hoy recuerdes algo:</p>
+ 
+<h2>Estoy orgullosa de ti.</h2>
+ 
+<button onclick="nextSlide()">
+Hay algo más
+</button>
+ 
+</div>
+ 
+</section>
+ 
+<!-- MANOS -->
+ 
+<section class="slide" style="background-image:url('MANOS.jpeg');">
+ 
+<div class="overlay"></div>
+ 
+<div class="content">
+ 
+<h1>❤️ Gracias ❤️</h1>
+ 
+<p>
+Gracias por seguir eligiéndonos.
+</p>
+ 
+<p>
+Este año fue difícil para nosotros.
+</p>
+ 
+<p>
+Hubo momentos dolorosos.
+</p>
+ 
+<p>
+Y sé que te hice sufrir.
+</p>
+ 
+<p>
+No puedo cambiar el pasado.
+</p>
+ 
+<p>
+Pero sí puedo elegir cada día quererte mejor que el anterior.
+</p>
+ 
+<p>
+Y hoy quiero darte las gracias por seguir aquí.
+</p>
+ 
+<button onclick="nextSlide()">
+Mi deseo para ti
+</button>
+ 
+</div>
+ 
+</section>
+ 
+<!-- FINAL -->
+ 
+<section class="slide final">
+ 
+<div class="hearts" id="hearts"></div>
+ 
+<div class="content">
+ 
+<h1>❤️ Mi deseo para tus 42 años ❤️</h1>
+ 
+<p>
+No es que trabajes más.
+</p>
+ 
+<p>
+No es que consigas más cosas.
+</p>
+ 
+<p>
+No es que tengas que demostrar nada.
+</p>
+ 
+<br>
+ 
+<p>
+Mi deseo es que desaparezca ese nudo en el pecho.
+</p>
+ 
+<p>
+Que vuelvas a sentir ilusión.
+</p>
+ 
+<p>
+Que encuentres tranquilidad.
+</p>
+ 
+<p>
+Que encuentres un trabajo que te haga feliz.
+</p>
+ 
+<p>
+Que sonrías más.
+</p>
+ 
+<br>
+ 
+<p>
+Porque si alguien merece ser feliz,
+eres tú.
+</p>
+ 
+<br>
+ 
+<h2>❤️ TE QUIERO ❤️</h2>
+ 
+<p>
+Te quiero en los días buenos.
+</p>
+ 
+<p>
+Te quiero en los difíciles.
+</p>
+ 
+<p>
+Te quiero por quien eres.
+</p>
+ 
+<p>
+Y mi mayor deseo es poder darte cada día...
+</p>
+ 
+<h1 style="color:#ffd6e5">
+AMOR DEL BUENO
+</h1>
+ 
+<p>
+y construir contigo ese futuro que un día soñamos.
+</p>
+ 
+<div class="signature">
+❤️ Gema ❤️
+</div>
+ 
+</div>
+ 
+</section>
+ 
+<script>
+ 
+let current=0;
+const slides=document.querySelectorAll('.slide');
+ 
+function nextSlide(){
+ 
+slides[current].classList.remove('active');
+ 
+current++;
+ 
+if(current<slides.length){
+slides[current].classList.add('active');
+}
+ 
+}
+ 
+const hearts=document.getElementById("hearts");
+ 
+if(hearts){
+ 
+for(let i=0;i<40;i++){
+ 
+let h=document.createElement("div");
+ 
+h.className="heart";
+ 
+h.innerHTML="💖";
+ 
+h.style.left=Math.random()*100+"%";
+ 
+h.style.fontSize=(15+Math.random()*30)+"px";
+ 
+h.style.animationDuration=(6+Math.random()*10)+"s";
+ 
+hearts.appendChild(h);
+ 
+}
+ 
+}
+ 
+</script>
+ 
+</body>
+</html>
+ 
+Después de pe
